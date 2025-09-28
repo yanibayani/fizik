@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Interaktif Cahaya dan Optik (SPM)</title>
+    <!-- Muat turun Tailwind CSS untuk reka bentuk responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #047857; /* Hijau Tua */
+            --color-secondary: #1D4ED8; /* Biru Tua */
+            --color-bg-light: #F0FDF4; /* Hijau Paling Cerah */
+            --color-accent-blue: #3B82F6; /* Biru Cerah */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-light);
+        }
+        /* Style untuk animasi accordion/detail */
+        .content-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1rem;
+        }
+        .expanded {
+            /* Nilai yang besar untuk menampung kandungan */
+            max-height: 1500px; 
+            padding: 1rem;
+        }
+        /* Style untuk ikon/butang quiz */
+        .quiz-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .quiz-button:hover {
+            transform: translateY(-2px);
+        }
+        .quiz-option {
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .quiz-option:hover {
+            background-color: #E0F2F1; /* Hijau cerah untuk hover */
+        }
+        .shadow-custom {
+            box-shadow: 0 10px 15px -3px rgba(4, 120, 87, 0.1), 0 4px 6px -2px rgba(4, 120, 87, 0.05);
+        }
+        /* Formula Styling */
+        .formula {
+            display: inline-block;
+            margin: 0.5rem 0;
+            padding: 0.5rem 1rem;
+            background-color: #DBEAFE; /* Biru sangat cerah */
+            border-left: 4px solid var(--color-secondary);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        /* Modal Styling for zoom functionality */
+        #image-modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+        }
+        #modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        #modal-close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        #modal-close:hover,
+        #modal-close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* Container untuk video responsif (16:9) */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Nisbah 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-custom sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-extrabold text-green-700 tracking-tight">FIZIK SPM</span>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="nav-notes" class="text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium quiz-button" onclick="showView('notes')">
+                        Nota Interaktif
+                    </button>
+                    <button id="nav-quiz" class="text-blue-700 bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-lg font-medium quiz-button" onclick="showView('quiz')">
+                        Kuiz (20 Soalan)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-8">
+
+        <!-- Notes View -->
+        <div id="notes-view" class="space-y-6">
+            <h1 class="text-4xl font-bold text-gray-800 border-b-4 border-green-500 pb-2 mb-6">Cahaya dan Optik (Light and Optics)</h1>
+
+            <!-- Topik 1: Pembiasan Cahaya -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center bg-green-500 text-white font-semibold text-lg hover:bg-green-600 transition duration-150" onclick="toggleContent('refraction')">
+                    <span class="flex items-center">
+                        <!-- Icon Pembiasan -->
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        1. Pembiasan Cahaya (Refraction)
+                    </span>
+                    <span id="icon-refraction" class="transform transition duration-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </span>
+                </button>
+                <div id="content-refraction" class="content-container">
+                    <p class="mb-3 text-gray-700">Pembiasan berlaku apabila cahaya bergerak dari satu medium ke medium lain yang mempunyai **ketumpatan optik berbeza**, menyebabkan perubahan arah perambatan cahaya.</p>
+                    
+                    <!-- Indeks Biasan - Formula 1: Nisbah Sudut (Hukum Snell) -->
+                    <div class="formula">
+                        Hukum Snell: $$n = \frac{\sin i}{\sin r}$$ 
+                    </div>
+                    
+                    <!-- Indeks Biasan - Formula 2: Nisbah Kelajuan -->
+                    <div class="formula">
+                        Indeks Biasan (Nisbah Kelajuan): $$n = \frac{c}{v}$$ (di mana $c$ = kelajuan cahaya di vakum, $v$ = kelajuan cahaya dalam medium)
+                    </div>
+                    
+                    <!-- Indeks Biasan - Formula 3: Nisbah Kedalaman (Tambahan KSSM) -->
+                    <div class="formula">
+                        Indeks Biasan (Nisbah Kedalaman): $$n = \frac{\text{Kedalaman Nyata}}{\text{Kedalaman Ketara}}$$
+                    </div>
+                    
+                    <ul class="list-disc list-inside ml-4 mt-3 text-gray-700">
+                        <li>Cahaya dari **kurang tumpat** ke **lebih tumpat** (cth: Udara ke Kaca): Membengkok **mendekati** Garis Normal.</li>
+                        <li>Cahaya dari **lebih tumpat** ke **kurang tumpat** (cth: Kaca ke Udara): Membengkok **menjauhi** Garis Normal.</li>
+                    </ul>
+
+                    <!-- Video Pembiasan Cahaya Baru (URL dikemaskini untuk privasi dipertingkat) -->
+                    <div class="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <p class="font-bold text-gray-800 mb-2">Video Demonstrasi: Pembiasan Cahaya</p>
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube-nocookie.com/embed/m9cUy6B--xc?si=bNSD9s7W74BRbmFa" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin" 
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Topik 2: Pantulan Dalam Penuh -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center bg-blue-500 text-white font-semibold text-lg hover:bg-blue-600 transition duration-150" onclick="toggleContent('tir')">
+                    <span class="flex items-center">
+                        <!-- Icon TIR -->
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        2. Pantulan Dalam Penuh (Total Internal Reflection)
+                    </span>
+                    <span id="icon-tir" class="transform transition duration-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </span>
+                </button>
+                <div id="content-tir" class="content-container">
+                    <p class="mb-3 text-gray-700">Pantulan Dalam Penuh (TIR) berlaku apabila cahaya merambat dari medium **lebih tumpat** ke medium **kurang tumpat**, dengan sudut tuju ($i$) **melebihi** sudut genting ($c$).</p>
+                    <div class="formula">
+                        Sudut Genting: $$\sin c = \frac{1}{n}$$
+                    </div>
+                    <p class="mt-3 font-semibold text-blue-700">Aplikasi TIR:</p>
+                    <ul class="list-disc list-inside ml-4 text-gray-700">
+                        <li>**Gentian Optik (Fibre Optic):** Menghantar data dengan kelajuan tinggi.</li>
+                        <li>**Periskop Prisma:** Menggunakan prisma ($45^\circ-45^\circ-90^\circ$) untuk memantulkan imej ($90^\circ$).</li>
+                        <li>**Ilusi Optik (Mirage):** Terjadi apabila lapisan udara panas (kurang tumpat) berada di bawah lapisan udara sejuk (lebih tumpat).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Topik 3: Kanta (Lenses) -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center bg-green-500 text-white font-semibold text-lg hover:bg-green-600 transition duration-150" onclick="toggleContent('lenses')">
+                    <span class="flex items-center">
+                        <!-- Icon Kanta -->
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        3. Kanta dan Pembentukan Imej
+                    </span>
+                    <span id="icon-lenses" class="transform transition duration-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </span>
+                </button>
+                <div id="content-lenses" class="content-container">
+                    <p class="mb-3 text-gray-700">Dua jenis kanta utama: **Kanta Cembung (Menumpu)** dan **Kanta Cekung (Mencapah)**.</p>
+                    <div class="formula">
+                        Rumus Kanta: $$\frac{1}{f} = \frac{1}{u} + \frac{1}{v}$$
+                    </div>
+                    <div class="formula">
+                        Pembesaran Linear: $$M = \frac{v}{u}$$
+                    </div>
+                    <p class="mt-3 font-semibold text-green-700">Konvensyen Tanda (Sangat Penting!):</p>
+                    <ul class="list-disc list-inside ml-4 text-gray-700">
+                        <li>**$f$ (Jarak Fokus):** Positif (+) untuk Cembung, Negatif (-) untuk Cekung.</li>
+                        <li>**$v$ (Jarak Imej):** Positif (+) untuk Imej Nyata (Real), Negatif (-) untuk Imej Maya (Virtual).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Topik 4: Alat Optik -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center bg-blue-500 text-white font-semibold text-lg hover:bg-blue-600 transition duration-150" onclick="toggleContent('instruments')">
+                    <span class="flex items-center">
+                        <!-- Icon Alat Optik -->
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        4. Alat Optik (Optical Instruments)
+                    </span>
+                    <span id="icon-instruments" class="transform transition duration-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </span>
+                </button>
+                <div id="content-instruments" class="content-container">
+                    <p class="mb-3 font-semibold text-gray-700">Setiap alat direka untuk menghasilkan imej yang besar dan jelas di kedudukan yang sesuai.</p>
+                    <table class="w-full text-sm text-left text-gray-700 rounded-lg overflow-hidden border border-blue-200">
+                        <thead class="text-xs text-white uppercase bg-blue-600">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Alat</th>
+                                <th scope="col" class="px-6 py-3">Tujuan</th>
+                                <th scope="col" class="px-6 py-3">Imej Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b hover:bg-blue-50">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Kanta Pembesar</th>
+                                <td class="px-6 py-4">Membesarkan objek dekat.</td>
+                                <td class="px-6 py-4">Maya, Tegak, Dibesarkan.</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-blue-50">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Mikroskop</th>
+                                <td class="px-6 py-4">Membesarkan objek sangat kecil.</td>
+                                <td class="px-6 py-4">Maya, Songsang, Sangat Dibesarkan.</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-blue-50">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Teleskop</th>
+                                <td class="px-6 py-4">Membesarkan objek jauh.</td>
+                                <td class="px-6 py-4">Maya, Songsang, Dibesarkan.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Kanta Pembesar Thumbnail (Klik untuk besarkan) -->
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-bold text-gray-800 mb-2">Contoh Ilustrasi: Kanta Pembesar</p>
+                        <img 
+                            src="https://i.ibb.co/qFN8x0NW/kanta-pembesar.jpg" 
+                            alt="Imej Kanta Pembesar" 
+                            class="w-32 h-auto rounded-lg shadow-md cursor-pointer hover:shadow-xl transition duration-300"
+                            onclick="openModal('https://i.ibb.co/qFN8x0NW/kanta-pembesar.jpg')"
+                        >
+                        <p class="text-xs text-gray-500 mt-2">Klik pada gambar di atas untuk melihat imej bersaiz penuh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="hidden">
+            <h1 class="text-4xl font-bold text-gray-800 border-b-4 border-green-500 pb-2 mb-6">Kuiz Ulang Kaji: Cahaya dan Optik</h1>
+            <div id="quiz-container" class="bg-white p-6 md:p-8 rounded-xl shadow-lg space-y-4">
+                <!-- Soalan dipaparkan di sini -->
+            </div>
+            <div id="quiz-result" class="hidden mt-6 bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 rounded-lg">
+                <h2 class="text-2xl font-bold mb-2">Keputusan Kuiz Anda</h2>
+                <p id="score-display" class="text-xl font-semibold mb-4"></p>
+                <button id="retry-button" class="bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition duration-200 quiz-button" onclick="startQuiz()">Cuba Lagi (Shuffle Soalan)</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Image Modal for Zoom -->
+    <div id="image-modal" onclick="closeModal()">
+        <span id="modal-close">&times;</span>
+        <img id="modal-content" src="">
+        <div id="caption"></div>
+    </div>
+
+    <!-- JavaScript untuk Logik Interaktif dan Kuiz -->
+    <script>
+        // Data Soalan Kuiz (20 Soalan)
+        const allQuestions = [
+            {
+                q: "Fenomena yang berlaku apabila cahaya merambat dari medium yang kurang tumpat ke medium yang lebih tumpat ialah...",
+                options: ["Pantulan", "Pembiasan", "Penyebaran", "Pembelauan"],
+                answer: "Pembiasan"
+            },
+            {
+                q: "Apakah syarat utama untuk berlaku Pantulan Dalam Penuh (TIR)?",
+                options: ["Sudut tuju ($i$) lebih kecil daripada sudut genting ($c$)", "Sudut tuju ($i$) sama dengan sudut genting ($c$)", "Sudut tuju ($i$) lebih besar daripada sudut genting ($c$)", "Cahaya merambat dari kurang tumpat ke lebih tumpat"],
+                answer: "Sudut tuju ($i$) lebih besar daripada sudut genting ($c$)"
+            },
+            {
+                q: "Kanta manakah yang dikenali sebagai kanta menumpu (converging lens)?",
+                options: ["Kanta Cekung", "Kanta Satah", "Kanta Cembung", "Kanta Prisma"],
+                answer: "Kanta Cembung"
+            },
+            {
+                q: "Jika indeks biasan bagi kaca adalah 1.5, berapakah sudut genting ($c$) bagi kaca?",
+                options: ["$30.0^\circ$", "$41.8^\circ$", "$45.0^\circ$", "$60.0^\circ$"],
+                answer: "$41.8^\circ$" // sin c = 1/1.5 = 0.6667, c = 41.81
+            },
+            {
+                q: "Dalam rumus kanta, $$\frac{1}{f} = \frac{1}{u} + \frac{1}{v}$$, apakah yang diwakili oleh $f$?",
+                options: ["Jarak objek", "Jarak imej", "Jarak fokus", "Pembesaran linear"],
+                answer: "Jarak fokus"
+            },
+            {
+                q: "Untuk Kanta Cembung, apabila objek diletakkan pada jarak $$u < f$$, imej yang terhasil adalah...",
+                options: ["Nyata, Songsang, Dibesarkan", "Maya, Tegak, Dibesarkan", "Nyata, Tegak, Sama saiz", "Maya, Songsang, Dikecilkan"],
+                answer: "Maya, Tegak, Dibesarkan"
+            },
+            {
+                q: "Kelajuan cahaya dalam vakum ialah $$3.0 \times 10^8 \, m s^{-1}$$. Jika kelajuan cahaya dalam air ialah $$2.25 \times 10^8 \, m s^{-1}$$, berapakah indeks biasan air?",
+                options: ["1.20", "1.33", "1.50", "1.67"],
+                answer: "1.33" // 3.0/2.25 = 1.333
+            },
+            {
+                q: "Alat optik manakah yang menggunakan dua kanta cembung untuk menghasilkan imej akhir Maya, Songsang, dan Sangat Dibesarkan?",
+                options: ["Kanta Pembesar", "Kamera", "Teleskop", "Mikroskop Kompaun"],
+                answer: "Mikroskop Kompaun"
+            },
+            {
+                q: "Apakah yang berlaku kepada sinar cahaya apabila ia bergerak dari udara ke air pada sudut tuju $0^\circ$?",
+                options: ["Membengkok menjauhi normal", "Membengkok mendekati normal", "Tidak mengalami pembiasan", "Mengalami pantulan dalam penuh"],
+                answer: "Tidak mengalami pembiasan"
+            },
+            {
+                q: "Jika Pembesaran Linear ($M$) ialah 2.0, apakah sifat imej yang dapat disimpulkan?",
+                options: ["Imej lebih kecil daripada objek", "Imej sama saiz dengan objek", "Imej dua kali ganda lebih besar daripada objek", "Imej maya"],
+                answer: "Imej dua kali ganda lebih besar daripada objek"
+            },
+            {
+                q: "Aplikasi Pantulan Dalam Penuh yang paling penting dalam komunikasi moden ialah...",
+                options: ["Kanta Pembesar", "Cermin Kereta", "Gentian Optik", "Prisma Refleksi"],
+                answer: "Gentian Optik"
+            },
+            {
+                q: "Di manakah objek mesti diletakkan di hadapan Kanta Cembung untuk menghasilkan imej nyata, songsang, dan sama saiz?",
+                options: ["Antara $F$ dan $2F$", "Pada $F$", "Pada $2F$", "Melebihi $2F$"],
+                answer: "Pada $2F$"
+            },
+            {
+                q: "Kanta Cekung sentiasa menghasilkan imej yang mempunyai sifat...",
+                options: ["Nyata dan Tegak", "Maya dan Songsang", "Nyata dan Dibesarkan", "Maya dan Tegak"],
+                answer: "Maya dan Tegak"
+            },
+            {
+                q: "Kedalaman ketara sentiasa _________ daripada kedalaman nyata.",
+                options: ["Lebih besar", "Sama", "Lebih kecil", "Tidak berkaitan"],
+                answer: "Lebih kecil"
+            },
+            {
+                q: "Unit SI bagi kuasa kanta ($P$) ialah...",
+                options: ["Meter ($m$)", "Diopter ($D$)", "Joule ($J$)", "Watt ($W$)"],
+                answer: "Diopter ($D$)"
+            },
+            {
+                q: "Kuasa kanta ($P$) diberi oleh rumus...",
+                options: ["$$P = \frac{1}{u}$$", "$$P = \frac{1}{v}$$", "$$P = \frac{1}{f}$$", "$$P = \frac{f}{1}$"],
+                answer: "$$P = \frac{1}{f}$$"
+            },
+            {
+                q: "Kanta manakah yang mempunyai jarak fokus ($f$) bernilai negatif?",
+                options: ["Kanta Cembung", "Kanta Satah", "Kanta Cekung", "Kedua-dua kanta cembung dan cekung"],
+                answer: "Kanta Cekung"
+            },
+            {
+                q: "Prinsip optik yang digunakan dalam cermin sisi kereta ialah...",
+                options: ["Pantulan", "Pembiasan", "Pantulan Dalam Penuh", "Pembelauan"],
+                answer: "Pantulan"
+            },
+            {
+                q: "Apabila cahaya merambat dari air ($n=1.33$) ke kaca ($n=1.5$), cahaya akan membengkok...",
+                options: ["Mendekati normal", "Menjauhi normal", "Tidak terbias", "Berpantul penuh"],
+                answer: "Mendekati normal"
+            },
+            {
+                q: "Pembentukan imej di retina mata manusia adalah bersifat...",
+                options: ["Nyata, Tegak, Dikecilkan", "Maya, Songsang, Dibesarkan", "Nyata, Songsang, Dikecilkan", "Maya, Tegak, Sama saiz"],
+                answer: "Nyata, Songsang, Dikecilkan"
+            }
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isQuizStarted = false;
+
+        // Fungsi utiliti untuk menyusun semula (shuffle) array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Fungsi untuk menukar paparan antara Nota dan Kuiz
+        function showView(viewId) {
+            document.getElementById('notes-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.add('hidden');
+
+            document.getElementById('nav-notes').classList.remove('bg-green-700', 'text-white', 'bg-blue-100', 'text-blue-700');
+            document.getElementById('nav-quiz').classList.remove('bg-green-700', 'text-white', 'bg-blue-100', 'text-blue-700');
+
+            if (viewId === 'notes') {
+                document.getElementById('notes-view').classList.remove('hidden');
+                document.getElementById('nav-notes').classList.add('bg-green-600', 'text-white');
+                document.getElementById('nav-quiz').classList.add('text-blue-700', 'bg-blue-100');
+            } else if (viewId === 'quiz') {
+                document.getElementById('quiz-view').classList.remove('hidden');
+                document.getElementById('nav-quiz').classList.add('bg-blue-700', 'text-white');
+                document.getElementById('nav-notes').classList.add('text-green-700', 'bg-green-100');
+                if (!isQuizStarted) {
+                    startQuiz();
+                    isQuizStarted = true;
+                }
+            }
+        }
+
+        // Fungsi untuk memulakan kuiz
+        function startQuiz() {
+            // 1. Shuffle soalan
+            currentQuestions = shuffleArray([...allQuestions]);
+            currentQuestionIndex = 0;
+            score = 0;
+
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+
+            displayQuestion();
+        }
+
+        // Fungsi untuk memaparkan soalan semasa
+        function displayQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showResult();
+                return;
+            }
+
+            const qData = currentQuestions[currentQuestionIndex];
+            // 2. Shuffle pilihan jawapan
+            const shuffledOptions = shuffleArray([...qData.options]);
+
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = `
+                <div class="text-lg font-semibold text-gray-600 mb-2">Soalan ${currentQuestionIndex + 1} daripada ${currentQuestions.length}</div>
+                <div class="text-2xl font-bold text-gray-800 mb-6">${qData.q}</div>
+                <div class="space-y-3" id="options-list">
+                    ${shuffledOptions.map((option, index) => `
+                        <button
+                            class="quiz-option w-full text-left p-4 rounded-lg border-2 border-blue-200 bg-blue-50 text-gray-800 font-medium hover:bg-blue-100 transition duration-150"
+                            onclick="selectOption(this, '${option.replace(/'/g, "\\'")}')"
+                            data-option="${option}"
+                        >
+                            <span class="font-bold text-blue-600 mr-3">${String.fromCharCode(65 + index)}.</span> ${option}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Fungsi untuk memproses pilihan jawapan
+        function selectOption(button, selectedOption) {
+            const correctAnswer = currentQuestions[currentQuestionIndex].answer;
+            const optionsList = document.getElementById('options-list').querySelectorAll('button');
+
+            // Disable all buttons after selection
+            optionsList.forEach(btn => btn.disabled = true);
+
+            if (selectedOption === correctAnswer) {
+                score++;
+                button.classList.remove('bg-blue-50', 'border-blue-200', 'hover:bg-blue-100');
+                button.classList.add('bg-green-100', 'border-green-500', 'ring-4', 'ring-green-300');
+            } else {
+                button.classList.remove('bg-blue-50', 'border-blue-200', 'hover:bg-blue-100');
+                button.classList.add('bg-red-100', 'border-red-500', 'ring-4', 'ring-red-300');
+                // Highlight correct answer
+                optionsList.forEach(btn => {
+                    if (btn.dataset.option === correctAnswer) {
+                        btn.classList.remove('bg-blue-50', 'border-blue-200');
+                        btn.classList.add('bg-green-500', 'text-white');
+                    }
+                });
+            }
+
+            // Move to next question after a short delay
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuestion();
+            }, 1500);
+        }
+
+        // Fungsi untuk memaparkan keputusan
+        function showResult() {
+            const totalQuestions = currentQuestions.length;
+            const percentage = ((score / totalQuestions) * 100).toFixed(0);
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('score-display').innerHTML = `Anda mendapat **${score}** daripada **${totalQuestions}** soalan betul (${percentage}%).`;
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        // Fungsi untuk toggle (buka/tutup) kandungan nota
+        function toggleContent(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.classList.remove('rotate-180');
+            } else {
+                // Tutup semua yang lain sebelum buka yang baru
+                document.querySelectorAll('.content-container').forEach(c => c.classList.remove('expanded'));
+                document.querySelectorAll('[id^="icon-"]').forEach(i => i.classList.remove('rotate-180'));
+
+                content.classList.add('expanded');
+                icon.classList.add('rotate-180');
+            }
+        }
+        
+        // Fungsi untuk membuka modal imej
+        function openModal(imageSrc) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-content');
+            
+            modal.style.display = "flex"; // Gunakan flex untuk centering
+            modalImg.src = imageSrc;
+
+            // Stop propagation when clicking the image content itself, to prevent immediate closing
+            modalImg.onclick = (e) => e.stopPropagation();
+        }
+
+        // Fungsi untuk menutup modal imej
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            modal.style.display = "none";
+        }
+
+        // Set paparan awal kepada Nota
+        window.onload = () => {
+            showView('notes');
+        };
+    </script>
+</body>
+</html>
